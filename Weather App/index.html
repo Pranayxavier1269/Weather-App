@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="icon" type="image/x-icon" href="images/icons8-rainy-weather-32.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        .tab.current-tab{
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 5px;
+        }
+        .grant-access-container{
+            display: none !important;
+        }
+        .grant-access-container.active{
+            display: flex !important;  
+        }
+
+        .user-info-container{
+            display: none !important;
+        }
+        .user-info-container.active{
+            display: flex !important;
+        }
+
+        .loading-screen{
+            display: none !important;
+        }
+        .loading-screen.active{
+            display: flex !important;
+        }  
+        .form-container{
+            display: none !important;
+        }
+        .form-container.active{
+            display: flex !important;
+        }
+        .error-found{
+            display: none !important;
+        }
+        .error-found.active{
+            display: flex !important;
+        }
+        .form-container input:focus{
+            outline:3px solid white;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="wrapper bg-gradient-to-br from-[#112d4e] to-[#3f72af] max-w-[100vw] min-h-screen">
+        <h1 class="header font-[Montserrat] text-white text-4xl font-semibold text-center leading-[1.2] tracking-wider pt-8 uppercase">Weather App</h1>
+
+        <div class="tab-container sm:w-[90%] w-fit max-w-[600px] mx-auto mt-14 flex flex-col sm:flex-row justify-between px-10 gap-5">
+            <button data-userWeather class="tab text-white cursor-pointer leading-[1.2] tracking-[1.5px] px-2 py-1 font-merriweather">Your Weather</button>
+            <button data-searchWeather class="tab text-white cursor-pointer leading-[1.2] tracking-[1.5px] px-2 py-1 font-merriweather">Search Weather</button>
+        </div>
+        
+        <div class="weather-details mt-16 mx-auto">
+            <!-- 1st task - user weather -->
+            <div class="grant-access-container flex flex-col items-center justify-center">
+                <img src="images/location.png" alt="weather-icon" width="70px" height="70px" loading="lazy">
+                <h2 class="text-3xl text-white font-bold leading-[1.2] tracking-wide mt-8 mb-4">Grant Location Access</h2>
+                <p class="text-white mb-8 text-sm font-merriweather tracking-[1px]">Allow Access To Get Weather Information</p>
+                <button class="bg-[#3f72af] text-white px-8 py-2 rounded-md uppercase text-sm z-1" data-grantAccess>Grant Access</button>
+            </div>
+
+
+            <!-- 2nd task input for city search -->
+            <form data-searchForm class="form-container w-[90%] max-w-[600px] mx-auto flex gap-3">
+                <input id="city-input" type="text" placeholder="Search for a city..." data-searchInput class="form-value w-full appearance-none bg-white/40 rounded-xl text-white placeholder:text-white/80 font-merriweather font-semibold text-lg px-5 h-[40px]">
+                <button type="submit" data-searchButton class="flex items-center justify-center bg-[#3f72af] rounded-full w-7 h-7 p-[20px]">
+                    <i class="fa-solid fa-magnifying-glass text-white text-lg"></i>
+                </button>
+            </form>
+
+            <!-- 3rd task - loading screen container -->
+            <div class="loading-screen flex flex-col items-center justify-center">
+                <img src="images/loading.gif" alt="loading-screen" width="150px" height="150px" loading="lazy">
+                <p class="text-white text-2xl font-merriweather font-semibold leading-[1.2] tracking-[1px]">Loading...</p>
+            </div>
+
+            <!-- 4th task - input weather container -->
+            <div class="user-info-container flex flex-col flex-wrap items-center gap-3 mt-10">
+                <div class="city-name flex items-center justify-center gap-2">
+                    <p data-cityName class="text-white text-4xl font-merriweather leading-[1.2] tracking-[1px]"></p>
+                    <img data-countryIcon loading="lazy" width="30px" height="30px" class="country-image border-none">
+                </div>
+        
+                <p data-weatherDescription class="text-xl font-merriweather leading-[1.2] tracking-wide text-white capitalize"></p>
+    
+                <img data-weatherIcon width="120px" height="120px" class="weather-image border-none -mt-5 -mb-5">
+    
+                <p data-temperature class="text-5xl text-white font-merriweather font-bold leading-[1.2] tracking-[1px]"></p>
+    
+                <div class="text-white font-semibold parameter-continer flex sm:flex-row flex-col gap-4 w-[90%] mx-auto items-center justify-center mt-4 mb-20">
+                    <div class="parameter-item flex flex-col items-center gap-2 bg-white/40 p-5 sm:w-[30%] w-[50%] max-w-[200px] rounded-md">
+                        <img src="images/wind.png" alt="wind" width="36" height="36" loading="lazy">
+                        <p class="text-lg sm:text-xl leading-[1.2] tracking-[1px] uppercase">Windspeed</p>
+                        <p data-windSpeed class="text-lg sm:text-xl leading-[1.2] tracking-[1px]"></p>
+                    </div>
+    
+                    <div class="parameter-item flex flex-col items-center gap-2 bg-white/40 p-5 sm:w-[30%] w-[50%] max-w-[200px] rounded-md">
+                        <img src="images/humidity.png" alt="humidity" width="36" height="36" loading="lazy">
+                        <p class="text-lg sm:text-xl leading-[1.2] tracking-[1px] uppercase">Humidity</p>
+                        <p data-humidity class="text-lg sm:text-xl leading-[1.2] tracking-[1px]"></p>
+                    </div>
+                    
+                    <div class="parameter-item flex flex-col items-center gap-2 bg-white/40 p-5 max-w-[200px] sm:w-[30%] w-[50%] rounded-md">
+                        <img src="images/cloud.png" alt="clouds" width="36" height="36" loading="lazy">
+                        <p class="text-lg sm:text-xl leading-[1.2] tracking-[1px] uppercase">Clouds</p>
+                        <p data-clouds class="text-lg sm:text-xl leading-[1.2] tracking-[1px]"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5th task - error found section -->
+            <div class="error-found flex flex-col items-center justify-center mt-10">
+                <img src="images/image.png" alt="error-image" width="250px" height="250px">
+                <p class="text-xl text-white leading-[1.2] tracking-wide ">City Not Found</p>
+            </div>
+        </div>  
+    </div>
+    <script src="https://kit.fontawesome.com/5c325373c1.js" crossorigin="anonymous"></script>
+    <script src="logic.js"></script>
+</body>
+</html>
